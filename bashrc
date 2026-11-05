@@ -11,6 +11,9 @@ PS1="\w>"
 if [ -d "${HOME}/bin" ] ; then
   PATH="${HOME}/bin:${PATH}"
 fi
+if [ -d "${HOME}/go/bin" ] ; then
+  PATH="${HOME}/go/bin:${PATH}"
+fi
 
 # Set MANPATH so it includes users' private man if it exists
 if [ -d "${HOME}/man" ]; then
@@ -36,6 +39,10 @@ fi
 if [ -d "${HOME}/include" ]; then
   C_INCLUDE_PATH="${HOME}/include:${C_INCLUDE_PATH}"
   CPLUS_INCLUDE_PATH="${HOME}/include:${CPLUS_INCLUDE_PATH}"
+fi
+
+if [ -d "${HOME}/vulkan" ]; then
+  source ~/vulkan/latest/setup-env.sh
 fi
 
 # cygwin pacific
@@ -104,8 +111,8 @@ fi
 
 alias ll='ls -lh'
 alias ls='ls -F'
-alias c++='clang++-12 -std=c++2b'
-alias cc='clang-12'
+alias c++='clang++'
+alias cc='clang'
 
 export USERNAME BASH_ENV PATH DISPLAY C_INCLUDE_PATH CPLUS_INCLUDE_PATH LD_LIBRARY_PATH
 export CC BAZEL_CXXOPTS
