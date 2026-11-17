@@ -111,8 +111,8 @@ fi
 
 alias ll='ls -lh'
 alias ls='ls -F'
-alias c++='clang++'
-alias cc='clang'
+alias c++='cc'
+alias cc='clang++ -std=c++23'
 
 export USERNAME BASH_ENV PATH DISPLAY C_INCLUDE_PATH CPLUS_INCLUDE_PATH LD_LIBRARY_PATH
 export CC BAZEL_CXXOPTS
