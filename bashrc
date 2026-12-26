@@ -116,6 +116,16 @@ alias cc='clang++ -std=c++23'
 # Keep the laptop awake, even with the lid closed, until Ctrl-C.
 alias nosleep='echo "Staying awake; Ctrl-C to stop."; systemd-inhibit --what=idle:sleep:handle-lid-switch --who=nosleep --why="nosleep alias" sleep infinity'
 
+# Xilinx Vivado / Vitis 2026.2
+if [ -d "${HOME}/Xilinx/2026.2/Vivado/bin" ]; then
+  export XILINX_VIVADO="${HOME}/Xilinx/2026.2/Vivado"
+  export PATH="${XILINX_VIVADO}/bin:${PATH}"
+fi
+if [ -d "${HOME}/Xilinx/2026.2/Vitis/bin" ]; then
+  export XILINX_VITIS="${HOME}/Xilinx/2026.2/Vitis"
+  export PATH="${XILINX_VITIS}/bin:${PATH}"
+fi
+
 export USERNAME BASH_ENV PATH DISPLAY C_INCLUDE_PATH CPLUS_INCLUDE_PATH LD_LIBRARY_PATH
 export CC BAZEL_CXXOPTS
 
